@@ -7,7 +7,7 @@ Land where Chandrayaan-3 landed. You fly the same steps, on ground rebuilt from 
 **Track:** Open Innovation, ForgeHacks December 2026
 
 ## Try it
-Open `web/index.html` in a browser. Nothing to install.
+**[Play it in your browser](https://anshulpatil2808-web.github.io/safe-landing/web/)**. Nothing to install. To run your own copy, open `web/index.html`.
 
 - **Fly it yourself:** keep the thrust in the green zone while braking (up and down keys, or drag the gauge), unfold the legs (L), tap a landing spot within 22 seconds, then match the fall speed down to a soft touchdown. You get a score out of 100.
 - **Watch the AI land:** danger shows in red, and the target moves as the AI gets a better look.
