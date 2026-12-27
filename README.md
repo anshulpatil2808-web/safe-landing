@@ -19,7 +19,7 @@ Land where Chandrayaan-3 landed. You fly the same steps, on ground rebuilt from 
 - **Eight more areas:** quiet plain, boulder field, winding valley, giant crater, mountains, collapsed lava tunnels, a recent impact, and a low Sun with long shadows. Every visit builds new ground.
 - **Three newer areas:** the cratered far side, a knife-edge ridge, and volcanic domes.
 - **What if?** Nine harder landings. In four of them it is pitch dark, and a laser under the lander feels the ground one dot at a time. The others are a lunar eclipse, blinding dust, dead instruments, almost no fuel, and two dead engines. In the dark you can also watch the computer land by laser. The camera AI does not fly any of these.
-- **Spots A, B and C:** in Easy mode, three marked spots to think about at the hover. They are hints taken from the true ground, not from the AI: usually two are safe and one is not. The AI never gets them. Hard mode has none.
+- **Harder to read on purpose:** when you fly, the ground looks darker than in the AI's picture, by a different amount in each place, and laser dots fade after a few seconds. The one-minute challenge is not darkened.
 - **Lose, and the game roasts you:** crash, fly away from the Moon, or leave orbit too steep or too flat.
 
 ![Choosing a landing spot, with the AI's danger map](docs/hover.jpg)
@@ -44,7 +44,7 @@ Three friends played it on 27 December 2026. One wrote "Good game" and one wrote
 | The 3D view needs more space on a phone, and the panels block it | On phones the flight display is now one line of numbers, and the panels are see-through or gone |
 | Some pop-ups get cut off | Every panel now fits a small screen, and scrolls if it has to |
 | It lags while choosing where to land | On slow phones and high-resolution screens the game draws fewer pixels by itself, so the picture gets less sharp but moves better. We haven't measured it on their phone yet |
-| Show possible landing points clearly | Easy mode marks three spots, A, B and C |
+| Show possible landing points clearly | We tried three marked spots, then took them out, because choosing the spot yourself is the point of the game |
 
 The scores friends told us were about 90, 86, 85 and 50 out of 100. We heard these from them and didn't record them, so treat them as rough. This is a very small test.
 
