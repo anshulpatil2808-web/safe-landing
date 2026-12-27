@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Safe Landing: picture round</title>
+<meta name="claude:search" content="A browser game about landing on the Moon. The player taps a landing spot on a photo of craters and boulders, then sees where a small AI would land and whether each lander stands or tips over.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="quiz.css"></head>
+<body>
+<main>
+  <section class="view"><canvas id="photo" tabindex="0" aria-label="Photo of the landing site. Tap to choose where to land. Arrow keys move the marker, Enter lands."></canvas><div id="tag" class="tag"></div></section>
+  <section class="side">
+    <header><h1>Picture round</h1><p id="lead"></p></header>
+    <div id="panel" aria-live="polite"></div>
+    <div class="go"><button id="main" class="big">Land here</button><button id="map" class="alt" hidden aria-pressed="false">Show what the AI saw</button><button id="real" class="alt" hidden aria-pressed="false">Show the real danger</button></div>
+    <div id="score" class="score"></div>
+  </section>
+</main>
+<section class="story">
+  <div><h2>Why this matters</h2><p>In September 2019, India's Vikram lander crashed near the Moon's south pole. Chandrayaan-3 landed safely in August 2023, with cameras on board to help it avoid craters and boulders. A lander has only seconds to choose, and no pilot.</p></div>
+  <div><h2>How the AI works</h2><p>It sees only the photo you see. A small neural network marks each square metre as safe or dangerous, using shadows and shading. Then it picks the spot with the most safe ground around it. It all runs in your browser.</p></div>
+  <div><h2>Ready for the real thing?</h2><p><a href="index.html">Go to the full 3D landing</a>.</p></div>
+  <div><h2>What it can't do yet</h2><p>These sites are computer-made, with simulated sunlight and shadows. The AI hasn't been tested on real spacecraft photos. It also expects sunlight from the left side of the picture.</p></div>
+</section>
+<script src="moon.js"></script><script src="ai.js"></script><script src="model.js"></script><script src="quiz.js"></script>
+</body></html>
