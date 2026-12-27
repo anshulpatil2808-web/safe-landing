@@ -46,7 +46,7 @@ Three friends played it on 27 December 2026. One wrote "Good game" and one wrote
 | It lags while choosing where to land | On slow phones and high-resolution screens the game draws fewer pixels by itself, so the picture gets less sharp but moves better. We haven't measured it on their phone yet |
 | Show possible landing points clearly | We tried three marked spots, then took them out, because choosing the spot yourself is the point of the game |
 
-The scores friends told us were about 90, 86, 85 and 50 out of 100. We heard these from them and didn't record them, so treat them as rough. This is a very small test.
+The scores friends told us were about 90, 86, 85 and 50 out of 100. We heard these from them and didn't record them, so treat them as rough. They played before we made the ground harder to read. This is a very small test.
 
 ## Why
 A Moon lander has seconds to find safe ground, and no pilot. In September 2019, India's Vikram lander crashed. Chandrayaan-3 landed in August 2023 with cameras to help it avoid hazards. Many new missions are headed for the south pole, where the Sun stays low and shadows hide the ground.
