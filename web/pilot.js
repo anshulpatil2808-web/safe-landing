@@ -38,17 +38,21 @@
       const lim = (v, m) => Math.max(-m, Math.min(m, v)); let ax = lim((wx - this.vx) * 1.4, 2.4), ay = lim((wy - this.vy) * 1.4, 2.4), up = lim(1.62 + (-down - this.vz) * 1.5, 6); up = Math.max(0, up);
       if (this.mode === 'you' && this.going) up = this.throttle * PUSH;
       if (this.mode === 'you' ? this.going : this.t > 3) { const w = this.mode === 'you' ? this.want(h) : down, ok = Math.abs(-this.vz - w) < 0.45 + 0.25 * w; this.inBand[1] += dt; if (ok) this.inBand[0] += dt; }
+      if (this.manual && this.going) {                // Hard mode: the player tilts the lander, the engines answer a moment later, and nothing stops the drift by itself
+        const s = this.stick || { x: 0, y: 0 }, k = Math.min(1, dt * 2.6); this.tx = (this.tx || 0) + (s.x * 0.3 - (this.tx || 0)) * k; this.ty = (this.ty || 0) + (s.y * 0.3 - (this.ty || 0)) * k; this.push = (this.push ?? this.throttle) + (this.throttle - (this.push ?? this.throttle)) * Math.min(1, dt * 5);
+        const F = this.push * PUSH * (1 + 0.0012 * (100 - this.fuel)), c = Math.cos(this.tx) * Math.cos(this.ty); up = F * c; ax = F * Math.sin(this.tx); ay = F * Math.sin(this.ty); }   // lighter as fuel burns, so the same thrust pushes harder
+      else if (this.manual) { ax = ay = 0; }
       if (this.fuel <= 0) { ax = ay = up = 0; } this.thrust = Math.hypot(ax, ay, up); this.fuel = Math.max(0, this.fuel - this.thrust * dt * 0.62); this.ax = ax; this.ay = ay;
       this.vx += ax * dt; this.vy += ay * dt; this.vz += (up - 1.62) * dt; this.x += this.vx * dt; this.y += this.vy * dt; this.z += this.vz * dt;
       const m = this.site.S - 12; this.x = Math.max(12, Math.min(m, this.x)); this.y = Math.max(12, Math.min(m, this.y));
-      const q = this.ground(); if (this.z <= q.z + Math.min(0.4, Math.max(0, q.bump))) { const side = Math.hypot(this.vx, this.vy), fall = -this.vz; this.z = q.z;
+      const q = this.ground(); if (this.z <= q.z + Math.min(0.4, Math.max(0, q.bump))) { const side = Math.hypot(this.vx, this.vy), fall = -this.vz; this.touchZ = this.z; this.z = q.z;
         const why = !this.legs ? 'legs' : fall > 3.2 ? 'fast' : side > 1.8 ? 'side' : q.slope > 10 ? 'slope' : q.bump > 0.5 ? 'bump' : ''; this.done = { ...q, side, fall, why, safe: !why, moved: Math.hypot(this.x - this.plan.x, this.y - this.plan.y) }; this.thrust = 0; }
     }
   }
   /* The same marks for a player and the AI: 30 for the spot (half for safe ground under the lander, half for safe ground around it), 30 for the touchdown. */
   function marks(f) { const d = f.done, S = f.site.S, c = (v, a, b) => Math.max(a, Math.min(b, v)); let n = 0, s = 0;
     for (let j = -10; j <= 10; j += 2) for (let i = -10; i <= 10; i += 2) if (i * i + j * j <= 100) { n++; s += inspect(f.site.h, c(f.x + i, 5, S - 5), c(f.y + j, 5, S - 5), S).safe; }
-    return { spot: d.slope <= 10 && d.bump <= 0.5 ? Math.round(15 + 15 * s / n) : 0, soft: d.safe ? Math.round(15 * c((3.2 - d.fall) / 1.7, 0, 1) + 15 * c(f.inBand[0] / Math.max(0.1, f.inBand[1]) / 0.8, 0, 1)) : 0 }; }
+    return { spot: d.slope <= 10 && d.bump <= 0.5 ? Math.round(15 + 15 * s / n) : 0, soft: d.safe ? Math.round(15 * c((3.2 - d.fall) / 1.7, 0, 1) + 15 * (f.manual ? c((1.8 - d.side) / 1.2, 0, 1) : c(f.inBand[0] / Math.max(0.1, f.inBand[1]) / 0.8, 0, 1))) : 0 }; }
   const MISSIONS = [
     { id: 'plain', name: 'Quiet plain', text: 'High Sun and few craters.', hard: 0.3, rocks: 0.6, elev: 32 },
     { id: 'rocks', name: 'Boulder field', text: 'Rocks as tall as you, everywhere.', hard: 0.7, rocks: 2.6, elev: 24 },
