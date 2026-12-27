@@ -1,6 +1,6 @@
 # Safe Landing
 
-Land where Chandrayaan-3 landed. You fly the same steps, on ground rebuilt from NASA orbiter data, with 22 seconds to find a safe spot. Then an AI lands on the same site and gets the same marks.
+Land where Chandrayaan-3 landed. You fly the same steps, on ground rebuilt from NASA orbiter data, with 22 seconds to find a safe spot. Then an AI lands on the same site, and you compare scores.
 
 ![Welcome screen](docs/welcome.jpg)
 
@@ -16,9 +16,10 @@ Open `web/index.html` in a browser. Nothing to install.
 - **Eight more areas:** quiet plain, boulder field, winding valley, giant crater, mountains, collapsed lava tunnels, a recent impact, and a low Sun with long shadows. Every visit builds new ground.
 
 ![Choosing a landing spot, with the AI's danger map](docs/hover.jpg)
-![Rough braking, with Earth behind](docs/braking.jpg)
+![Rough braking](docs/braking.jpg)
+![Touchdown, and the rover rolls out](docs/touchdown.jpg)
 
-- **Same marks for both:** the AI is scored out of 100 with the same rules as you, on the same site.
+- **You against the AI:** you both get a score out of 100, on the same site.
 - **Your own photo:** test the AI on a real Moon picture (experimental).
 
 ## Why
@@ -36,6 +37,8 @@ A Moon lander has seconds to find safe ground, and no pilot. In September 2019, 
 Figures come from published accounts of the landing ([arXiv 2605.29412](https://arxiv.org/abs/2605.29412) and press reports). Braking is shortened from minutes to seconds, and the step where the legs unfold is the game's own choice.
 
 ## How it works
+![How it works](docs/how-it-works.png)
+
 1. **Ground** (`web/moon.js`): builds hills, craters and boulders, lit by the Sun with cast shadows. Shiv Shakti Point (`web/vikram.js`) is real: large shapes come from NASA's 3 m height map, and detail smaller than about 25 m is estimated from the shading in a 1 m photo (`train/real_site.py`).
 2. **AI** (`web/ai.js`, `web/model.js`): a 10-layer U-Net sees a 128 x 128 m camera picture, never the heights. It gives a danger score to every square metre. It runs in plain JavaScript in its own thread.
    It trained on 16,000 computer-made sites and 4,000 pieces of real ground cut from a NASA strip 23 km wide.
@@ -43,17 +46,43 @@ Figures come from published accounts of the landing ([arXiv 2605.29412](https://
 4. **Flight:** Moon gravity, engine limits and fuel. A landing fails if the ground tilts over 10 degrees, a bump is over 50 cm, or the lander touches down too fast.
 
 ## Results
-**At Shiv Shakti Point.** The AI trained on real ground too, but never on anything within about 1 km of the landing point. On that unseen ground it finds 69% of the dangerous spots, and 87% of what it marks really is dangerous. An earlier version, trained only on computer-made ground, was right just 24% of the time there.
+360 simulated landings on ground the AI never trained on, 40 in each area. The same sites were used for every column.
 
-**On computer-made ground.** On 800 separate pictures it finds 80% of dangerous ground, and 89% of what it marks is right.
+| How the spot is chosen | Safe |
+|---|---|
+| **Our AI**, full landing | **341 of 360 (95%)** |
+| Straight down to the planned spot, full landing | 160 of 360 (44%) |
+| Smoothest-looking spot in the picture | 192 of 360 (53%) |
+| A random spot in reach | 51% |
 
-Full test landings are running, and their results will be added here.
+The last two rows check whether the chosen spot is safe, without flying down to it. The smoothest spot is a trap: deep shadow looks smooth. Under a low Sun, that rule was right only 10 times out of 40.
+
+| Landing area | Our AI | Straight down | Smoothest spot |
+|---|---|---|---|
+| **Shiv Shakti Point (real)** | 40 of 40 | 38 of 40 | 40 of 40 |
+| Quiet plain | 40 of 40 | 26 of 40 | 34 of 40 |
+| Boulder field | 36 of 40 | 14 of 40 | 20 of 40 |
+| Winding valley | 39 of 40 | 0 of 40 | 7 of 40 |
+| Giant crater | 36 of 40 | 3 of 40 | 17 of 40 |
+| Mountains | 37 of 40 | 25 of 40 | 19 of 40 |
+| Collapsed tunnels | 37 of 40 | 20 of 40 | 29 of 40 |
+| Recent impact | 38 of 40 | 11 of 40 | 16 of 40 |
+| Low Sun | 38 of 40 | 23 of 40 | 10 of 40 |
+
+The AI matters most in the giant crater and the winding valley. All 19 of its failures were slopes over the 10 degree limit.
+
+**Reading the real ground.** At Shiv Shakti Point the AI finds 69% of the dangerous spots, and 87% of what it marks is right. Before we added real ground to its training, only 24% was right there (`node train/site_test.js 40 train/model_before_real_ground.js`).
+
+### What these numbers don't show
+- Shiv Shakti Point is an easy place to land: about 98% of it is safe, because ISRO chose well. It shows the AI can read real ground, not that it saves the lander there.
+- Fine detail at the real site comes from the shading in the same photo the AI looks at, so that test is not fully independent. The training ground is from the same NASA strip, at least 1 km away.
+- The AI's score out of 100 includes 40 marks for braking and legs, which the autopilot always gets.
+- The AI sees only the picture. The autopilot also knows its exact height, as a lander does from its altimeter.
 
 ## Limits
 - Braking is a simplified, shortened stage. The full flight simulation starts at the 150 m hover.
 - The flight is simulated. It has not been tested on real landing footage or hardware.
 - At Shiv Shakti Point, rocks too small for the 1 m photo are missing, so real ground is harsher than ours.
-- Our "true danger" at the real site comes from that rebuilt ground, not from a survey on the Moon.
 - It uses one camera. Real landers also use lasers and radar.
 - It expects sunlight from the left of the picture.
 
@@ -65,6 +94,7 @@ python train/strip.py                 # reads an 80 MB strip of NASA data
 python train/real_blocks.py data/nasa 160 && node train/make_real.js data/nasa data/real
 python train/train.py data 9000       # needs numpy and torch, uses a GPU if there is one
 node train/fly.js 40 8                # flies the test landings
+node train/baselines.js 40            # the two simple rules
 node train/site_test.js 40            # checks the AI at the real site
 python train/real_site.py data/nasa web/vikram.js   # rebuilds the real site
 ```
@@ -75,5 +105,6 @@ JavaScript, three.js, Python and PyTorch, during ForgeHacks December 2026. AI co
 ## Credits
 - Moon data: NASA/GSFC/Arizona State University, LROC products NAC_DTM_VIKRAMSITE1 and M1443025251.
 - Earth: NASA Blue Marble, with computer-made clouds.
+- Sound: made in the browser, no recordings.
 - Fonts: B612, first made for aircraft cockpits, and Michroma (both SIL Open Font License, see `web/fonts`).
 - 3D library: three.js (MIT License).
