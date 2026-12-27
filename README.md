@@ -22,6 +22,10 @@ Land where Chandrayaan-3 landed. You fly the same steps, on ground rebuilt from 
 ![Rough braking](docs/braking.jpg)
 ![Touchdown, and the rover rolls out](docs/touchdown.jpg)
 
+![After each landing, a map of the true danger](docs/what-was-there.jpg)
+
+- **One-minute challenge:** straight to the hover over the giant crater, then see if you beat the AI.
+- **What was really there:** after every landing, a map shows the true danger, what the AI called dangerous, and where you both went.
 - **Easy:** a green zone shows the thrust to hold, and the lander steers to the spot you choose.
 - **Hard:** no hints and no green zone. You tilt the lander to steer, stop its sideways drift yourself, and the engines answer a moment late, as real ones do.
 - **Share my result:** copies your score so you can send it to a friend.
@@ -60,11 +64,12 @@ Figures come from published accounts of the landing ([arXiv 2605.29412](https://
 | How the spot is chosen | Safe |
 |---|---|
 | **Our AI**, full landing | **341 of 360 (95%)** |
+| Our AI, first look only | 339 of 360 (94%) |
 | Straight down to the planned spot, full landing | 160 of 360 (44%) |
 | Smoothest-looking spot in the picture | 192 of 360 (53%) |
 | A random spot in reach | 51% |
 
-The last two rows check whether the chosen spot is safe, without flying down to it. They also look only once, from the hover, while the AI keeps looking on the way down. The smoothest spot is a trap: deep shadow looks smooth. Under a low Sun, that rule was right only 10 times out of 40.
+"First look", "smoothest" and "random" are a fair match: one picture from the hover, the same 50 m reach, and a check that the chosen spot is safe. The smoothest spot is a trap: deep shadow looks smooth. Under a low Sun, that rule was right only 10 times out of 40.
 
 | Landing area | Our AI | Straight down | Smoothest spot |
 |---|---|---|---|
@@ -104,6 +109,7 @@ python train/real_blocks.py data/nasa 160 && node train/make_real.js data/nasa d
 python train/train.py data 9000       # needs numpy and torch, uses a GPU if there is one
 node train/fly.js 40 8                # flies the test landings
 node train/baselines.js 40            # the two simple rules, run after fly.js
+node train/one_look.js 40             # the AI's first look only
 node train/site_test.js 40            # checks the AI at the real site
 python train/real_site.py data/nasa web/vikram.js   # rebuilds the real site
 ```

@@ -1,0 +1,5 @@
+// The AI's first look only: same hover picture, same 50 m reach and same 360 sites as baselines.js, then stop. node one_look.js <sites per area>
+const { makeSite, inspect } = require('../web/moon.js'), { Flight, MISSIONS, best } = require('../web/pilot.js'), AI = require('../web/ai.js'), P = AI.unpack(require('../web/model.js')), N = +process.argv[2] || 40, out = {}; let all = 0;
+MISSIONS.forEach((m, mi) => { let ok = 0; for (let k = 0; k < N; k++) { const s = makeSite(3000000 + k + mi * 100000, 384, m), f = new Flight(s, 'ai'), c = f.camera(), d = AI.danger(P, c.img), b = best(d, c.x0, c.y0, 384, { x: f.x, y: f.y }, 50); ok += inspect(s.h, b.x, b.y, 384).safe; } out[m.id] = ok; all += ok; console.log(m.id, ok, 'of', N); });
+console.log('all', all, 'of', N * MISSIONS.length);
+const fs = require('fs'), file = require('path').join(__dirname, '../web/results.js'), R = new Function(fs.readFileSync(file, 'utf8') + ';return RESULTS')(); if (N === 40) { for (const k in out) if (R[k]) R[k].once = out[k]; fs.writeFileSync(file, 'const RESULTS = ' + JSON.stringify(R) + ';\n'); }
