@@ -19,7 +19,7 @@ Land where Chandrayaan-3 landed. You fly the same steps, on ground rebuilt from 
 - **Eight more areas:** quiet plain, boulder field, winding valley, giant crater, mountains, collapsed lava tunnels, a recent impact, and a low Sun with long shadows. Every visit builds new ground.
 - **Three newer areas:** the cratered far side, a knife-edge ridge, and volcanic domes.
 - **What if?** Nine harder landings. In four of them it is pitch dark, and a laser under the lander feels the ground one dot at a time. The others are a lunar eclipse, blinding dust, dead instruments, almost no fuel, and two dead engines. In the dark you can also watch the computer land by laser. The camera AI does not fly any of these.
-- **Spots A, B and C:** in Easy mode, three marked spots to think about at the hover. Some may not be safe.
+- **Spots A, B and C:** in Easy mode, three marked spots to think about at the hover. They are hints taken from the true ground, not from the AI: usually two are safe and one is not. The AI never gets them. Hard mode has none.
 - **Lose, and the game roasts you:** crash, fly away from the Moon, or leave orbit too steep or too flat.
 
 ![Choosing a landing spot, with the AI's danger map](docs/hover.jpg)
@@ -43,7 +43,7 @@ Two friends played it on 27 December 2026. One wrote "Good game". The other play
 |---|---|
 | The 3D view needs more space on a phone, and the panels block it | On phones the flight display is now one line of numbers, and the panels are see-through or gone |
 | Some pop-ups get cut off | Every panel now fits a small screen, and scrolls if it has to |
-| It lags while choosing where to land | The picture gets a little less sharp by itself when a device is slow |
+| It lags while choosing where to land | On a slow device the game draws fewer pixels by itself, so the picture gets less sharp but moves better. We haven't measured it on their phone yet |
 | Show possible landing points clearly | Easy mode marks three spots, A, B and C |
 
 Two players is a very small test.
@@ -76,7 +76,7 @@ Figures come from published accounts of the landing ([arXiv 2605.29412](https://
 ![A bad landing in the giant crater: the slope rolls the lander over](docs/crash.jpg)
 
 ## Results
-360 simulated landings on ground the AI never trained on, 40 in each area. The same sites were used for every column.
+360 simulated landings on ground the AI never trained on, 40 in each of the first nine areas. The same sites were used for every column.
 
 | How the spot is chosen | Safe |
 |---|---|
