@@ -17,7 +17,9 @@ Land where Chandrayaan-3 landed. You fly the same steps, on ground rebuilt from 
 - **AI help:** see what the AI sees while you fly. It costs 10 points.
 - **Shiv Shakti Point:** the real ground around Chandrayaan-3's landing site, from NASA's Lunar Reconnaissance Orbiter.
 - **Eight more areas:** quiet plain, boulder field, winding valley, giant crater, mountains, collapsed lava tunnels, a recent impact, and a low Sun with long shadows. Every visit builds new ground.
-- **Two what-ifs:** land in total darkness with only your lamps, or with two of the four engines dead. The AI does not fly these.
+- **Three newer areas:** the cratered far side, a knife-edge ridge, and volcanic domes.
+- **What if?** Nine harder landings. In four of them it is pitch dark, and a laser under the lander feels the ground one dot at a time. The others are a lunar eclipse, blinding dust, dead instruments, almost no fuel, and two dead engines. In the dark you can also watch the computer land by laser. The camera AI does not fly any of these.
+- **Spots A, B and C:** in Easy mode, three marked spots to think about at the hover. Some may not be safe.
 - **Lose, and the game roasts you:** crash, fly away from the Moon, or leave orbit too steep or too flat.
 
 ![Choosing a landing spot, with the AI's danger map](docs/hover.jpg)
@@ -33,6 +35,18 @@ Land where Chandrayaan-3 landed. You fly the same steps, on ground rebuilt from 
 - **Share my result:** copies your score so you can send it to a friend.
 - **You against the AI:** you both get a score out of 100, on the same site.
 - **Your own photo:** test the AI on a real Moon picture (experimental).
+
+## What players told us
+Two friends played it on 27 December 2026. One wrote "Good game". The other played on a phone, liked the 3D, and gave us a list. We changed the game because of it:
+
+| What they said | What we changed |
+|---|---|
+| The 3D view needs more space on a phone, and the panels block it | On phones the flight display is now one line of numbers, and the panels are see-through or gone |
+| Some pop-ups get cut off | Every panel now fits a small screen, and scrolls if it has to |
+| It lags while choosing where to land | The picture gets a little less sharp by itself when a device is slow |
+| Show possible landing points clearly | Easy mode marks three spots, A, B and C |
+
+Two players is a very small test.
 
 ## Why
 A Moon lander has seconds to find safe ground, and no pilot. In September 2019, India's Vikram lander crashed. Chandrayaan-3 landed in August 2023 with cameras to help it avoid hazards. Many new missions are headed for the south pole, where the Sun stays low and shadows hide the ground.
@@ -108,6 +122,7 @@ It found only 12% of the dangerous ground there, and 33% of its warnings were ri
 - The AI sees only the picture. The autopilot also knows its exact height, as a lander does from its altimeter.
 
 ## Limits
+- The laser in the dark landings is a pretend one: it reads our own ground heights with a few centimetres of error. It landed safely in all 80 test flights, where going straight down worked in 39 (`node train/extra_places.js dark,darkcrater,darkpeaks,darkpits`). It says nothing about the camera AI.
 - The descent angle you choose changes your score, and a bad one ends the flight, but braking always starts from 30 km and 1,680 m/s.
 - Braking is a simplified, shortened stage. The full flight simulation starts at the 150 m hover.
 - The flight is simulated. It has not been tested on real landing footage or hardware.
