@@ -12,11 +12,13 @@ Land where Chandrayaan-3 landed. You fly the same steps, on ground rebuilt from 
 ## Try it
 **[Play it in your browser](https://anshulpatil2808-web.github.io/safe-landing/web/)**. Nothing to install. To run your own copy, open `web/index.html`.
 
-- **Fly it yourself:** keep the thrust in the green zone while braking (up and down keys, or drag the gauge), unfold the legs (L), tap a landing spot within 22 seconds, then match the fall speed down to a soft touchdown. You get a score out of 100.
+- **Fly it yourself:** choose your descent angle from a 100 km orbit, keep the thrust in the green zone while braking (up and down keys, or drag the gauge), unfold the legs (L), tap a landing spot within 22 seconds, then match the fall speed down to a soft touchdown. You get a score out of 100.
 - **Watch the AI land:** danger shows in red, and the target moves as the AI gets a better look.
 - **AI help:** see what the AI sees while you fly. It costs 10 points.
 - **Shiv Shakti Point:** the real ground around Chandrayaan-3's landing site, from NASA's Lunar Reconnaissance Orbiter.
 - **Eight more areas:** quiet plain, boulder field, winding valley, giant crater, mountains, collapsed lava tunnels, a recent impact, and a low Sun with long shadows. Every visit builds new ground.
+- **Two what-ifs:** land in total darkness with only your lamps, or with two of the four engines dead. The AI does not fly these.
+- **Lose, and the game roasts you:** crash, fly away from the Moon, or leave orbit too steep or too flat.
 
 ![Choosing a landing spot, with the AI's danger map](docs/hover.jpg)
 ![Rough braking](docs/braking.jpg)
@@ -38,6 +40,7 @@ A Moon lander has seconds to find safe ground, and no pilot. In September 2019, 
 ## The mission
 | Step | In the game | Chandrayaan-3 |
 |---|---|---|
+| Leave orbit | slow down at 100 km until the lowest point is about 30 km, with real orbit maths | our own simpler version |
 | Rough braking | 1,680 to 358 m/s, 30 to 7.4 km | same figures |
 | Hold steady | tilt held, height measured | 10 seconds |
 | Fine braking | turn upright, unfold the legs | down to 800 m |
@@ -96,12 +99,12 @@ The AI matters most in the giant crater and the winding valley. All 19 of its fa
 | The middle | 294 of 360 (82%) |
 | Smoothest-looking spot | 291 of 360 (81%) |
 
-It found only 12% of the dangerous ground there, and 33% of its warnings were right. All 56 bad choices were on slopes that were too steep, and in 4 of those windows there was no safe spot in reach. One likely reason is the light, though we haven't tested that: the Sun was about 45 degrees up in this photo, and the AI trained on 9 to 40 degrees. A high Sun hides slopes. The 3 m map also misses small craters, so some warnings may be right but can't be checked. For now, the AI should not be trusted far from the light and ground it trained on.
+It found only 12% of the dangerous ground there, and 33% of its warnings were right. All 56 bad choices were on slopes that were too steep, and in 4 of those windows there was no safe spot in reach. We thought the light was the reason: the Sun was about 45 degrees up in this photo, and the AI trained on 9 to 40 degrees. So we trained a second version with 4,500 extra high-Sun sites. It found more of the danger there (22%, and 42% of its warnings were right), but it chose a safe spot in 303 of 360 windows, no better than 304. We had decided beforehand to switch only if it beat 304, so the game keeps the first version. The 3 m map also misses small craters, so some warnings may be right but can't be checked. For now, the AI should not be trusted far from the light and ground it trained on.
 
 ### What these numbers don't show
 - Shiv Shakti Point is an easy place to land: about 98% of it is safe, because ISRO chose well. It shows the AI can read real ground, not that it saves the lander there.
 - Fine detail at the real site comes from the shading in the same photo the AI looks at, so that test is not fully independent. The training ground is from the same NASA strip, at least 1 km away.
-- The AI's score out of 100 includes 40 marks for braking and legs, which the autopilot always gets.
+- The AI's score out of 100 includes 40 marks for orbit, braking and legs, which the autopilot always gets.
 - The AI sees only the picture. The autopilot also knows its exact height, as a lander does from its altimeter.
 
 ## Limits
