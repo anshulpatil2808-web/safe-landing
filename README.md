@@ -86,6 +86,8 @@ Figures come from published accounts of the landing ([arXiv 2605.29412](https://
 | Smoothest-looking spot in the picture | 192 of 360 (53%) |
 | A random spot in reach | 51% |
 
+The three newer areas were tested the same way, 20 landings each: the AI landed safely in 59 of 60, straight down in 26 (`node train/extra_places.js far,ridge,domes`).
+
 "First look", "smoothest" and "random" are a fair match: one picture from the hover, the same 50 m reach, and a check that the chosen spot is safe. The smoothest spot is a trap: deep shadow looks smooth. Under a low Sun, that rule was right only 10 times out of 40.
 
 | Landing area | Our AI | Straight down | Smoothest spot |
