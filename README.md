@@ -7,7 +7,7 @@ Land where Chandrayaan-3 landed. You fly the same steps, on ground rebuilt from 
 **Track:** Open Innovation, ForgeHacks December 2026
 
 ## Watch the demo
-[![Play the 86 second demo](docs/video.jpg)](https://anshulpatil2808-web.github.io/safe-landing/docs/demo.mp4)
+[![Play the demo video](docs/video.jpg)](https://anshulpatil2808-web.github.io/safe-landing/docs/demo.mp4)
 
 ## Try it
 **[Play it in your browser](https://anshulpatil2808-web.github.io/safe-landing/web/)**. Nothing to install. To run your own copy, open `web/index.html`.
@@ -24,6 +24,7 @@ Land where Chandrayaan-3 landed. You fly the same steps, on ground rebuilt from 
 
 - **Easy:** a green zone shows the thrust to hold, and the lander steers to the spot you choose.
 - **Hard:** no hints and no green zone. You tilt the lander to steer, stop its sideways drift yourself, and the engines answer a moment late, as real ones do.
+- **Share my result:** copies your score so you can send it to a friend.
 - **You against the AI:** you both get a score out of 100, on the same site.
 - **Your own photo:** test the AI on a real Moon picture (experimental).
 
@@ -49,7 +50,7 @@ Figures come from published accounts of the landing ([arXiv 2605.29412](https://
    It trained on 16,000 computer-made sites and 4,000 pieces of real ground cut from a NASA strip 23 km wide.
 3. **Pilot** (`web/pilot.js`): picks the reachable spot with the most safe ground around it, looks again all the way down, and switches only when the new spot is clearly better. It locks the target at 16 m.
 4. **Flight:** Moon gravity, engine limits and fuel. A landing fails if the ground tilts over 10 degrees, a bump is over 50 cm, or the lander touches down too fast.
-5. **Touchdown** (`web/physics.js`): the lander becomes a solid body on four sprung legs in Moon gravity (1.62 m/s²). Each foot pushes, grips and sinks into the soil, so the lander can settle, slide, or roll over on a slope. Dust and stones fly in arcs with no air to stop them. It shows what happens next, but it never changes the score. `node train/physics_test.js 6` drops it on hundreds of test spots.
+5. **Touchdown** (`web/physics.js`): the lander becomes a solid body on four sprung legs in Moon gravity (1.62 m/s²). Each foot pushes, grips and sinks into the soil, so the lander can settle, slide, or roll over on a slope. Loose grains and stones fly in arcs with no air to slow them. When a landing breaks the limits, the code picks which legs give way, and the simulation does the rest. It shows what happens next, but it never changes the score. `node train/physics_test.js 6` drops it on hundreds of test spots.
 
 ![A bad landing in the giant crater: the slope rolls the lander over](docs/crash.jpg)
 
