@@ -87,6 +87,17 @@ The AI matters most in the giant crater and the winding valley. All 19 of its fa
 
 **Reading the real ground.** At Shiv Shakti Point the AI finds 69% of the dangerous spots, and 87% of what it marks is right. An earlier version, without real ground in its training, found 98% but only 24% of its marks were right (`node train/site_test.js 40 train/model_before_real_ground.js`). We chose fewer false alarms, because an AI that calls everything dangerous can't pick a spot.
 
+**A second real place, and it did badly.** We tested the same AI on the Taurus-Littrow valley, where Apollo 17 landed. It never trained there. This time, safe and unsafe came only from NASA's 3 m height map, which is made from stereo pictures, so nothing was estimated from the photo the AI sees.
+
+| One look, 360 random windows | Safe spot chosen |
+|---|---|
+| Our AI | 304 of 360 (84%) |
+| A random spot | 82% |
+| The middle | 294 of 360 (82%) |
+| Smoothest-looking spot | 291 of 360 (81%) |
+
+It found only 12% of the dangerous ground there, and 33% of its warnings were right. All but 4 of its 56 bad choices were slopes it missed. The likely reason is the light: the Sun was about 45 degrees up in this photo, and the AI trained on 9 to 40 degrees. A high Sun hides slopes. The 3 m map also misses small craters, so some warnings may be right but can't be checked. For now, the AI should not be trusted far from the light and ground it trained on.
+
 ### What these numbers don't show
 - Shiv Shakti Point is an easy place to land: about 98% of it is safe, because ISRO chose well. It shows the AI can read real ground, not that it saves the lander there.
 - Fine detail at the real site comes from the shading in the same photo the AI looks at, so that test is not fully independent. The training ground is from the same NASA strip, at least 1 km away.
@@ -111,6 +122,7 @@ node train/fly.js 40 8                # flies the test landings
 node train/baselines.js 40            # the two simple rules, run after fly.js
 node train/one_look.js 40             # the AI's first look only
 node train/site_test.js 40            # checks the AI at the real site
+python train/second_strip.py && python train/second_site.py data/apollo17 360 && node train/second_site.js data/apollo17   # the second real place
 python train/real_site.py data/nasa web/vikram.js   # rebuilds the real site
 ```
 
@@ -118,7 +130,7 @@ python train/real_site.py data/nasa web/vikram.js   # rebuilds the real site
 JavaScript, three.js, Python and PyTorch, during ForgeHacks December 2026. AI coding tools (Claude) were used to build it.
 
 ## Credits
-- Moon data: NASA/GSFC/Arizona State University, LROC products NAC_DTM_VIKRAMSITE1 and M1443025251.
+- Moon data: NASA/GSFC/Arizona State University, LROC products NAC_DTM_VIKRAMSITE1 and M1443025251, and NAC_DTM_APOLLO17_10 and M1212869689 for the second test.
 - Earth: NASA Blue Marble, with computer-made clouds.
 - Sound: made in the browser, no recordings.
 - Fonts: B612, first made for aircraft cockpits, and Michroma (both SIL Open Font License, see `web/fonts`).
