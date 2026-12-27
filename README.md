@@ -96,7 +96,7 @@ The AI matters most in the giant crater and the winding valley. All 19 of its fa
 | The middle | 294 of 360 (82%) |
 | Smoothest-looking spot | 291 of 360 (81%) |
 
-It found only 12% of the dangerous ground there, and 33% of its warnings were right. All but 4 of its 56 bad choices were slopes it missed. The likely reason is the light: the Sun was about 45 degrees up in this photo, and the AI trained on 9 to 40 degrees. A high Sun hides slopes. The 3 m map also misses small craters, so some warnings may be right but can't be checked. For now, the AI should not be trusted far from the light and ground it trained on.
+It found only 12% of the dangerous ground there, and 33% of its warnings were right. All 56 bad choices were on slopes that were too steep, and in 4 of those windows there was no safe spot in reach. One likely reason is the light, though we haven't tested that: the Sun was about 45 degrees up in this photo, and the AI trained on 9 to 40 degrees. A high Sun hides slopes. The 3 m map also misses small craters, so some warnings may be right but can't be checked. For now, the AI should not be trusted far from the light and ground it trained on.
 
 ### What these numbers don't show
 - Shiv Shakti Point is an easy place to land: about 98% of it is safe, because ISRO chose well. It shows the AI can read real ground, not that it saves the lander there.
