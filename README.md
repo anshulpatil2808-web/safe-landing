@@ -6,6 +6,9 @@ Land where Chandrayaan-3 landed. You fly the same steps, on ground rebuilt from 
 
 **Track:** Open Innovation, ForgeHacks December 2026
 
+## Watch the demo
+[![Play the 86 second demo](docs/video.jpg)](https://anshulpatil2808-web.github.io/safe-landing/docs/demo.mp4)
+
 ## Try it
 **[Play it in your browser](https://anshulpatil2808-web.github.io/safe-landing/web/)**. Nothing to install. To run your own copy, open `web/index.html`.
 
