@@ -99,7 +99,7 @@ The AI matters most in the giant crater and the winding valley. All 19 of its fa
 | The middle | 294 of 360 (82%) |
 | Smoothest-looking spot | 291 of 360 (81%) |
 
-It found only 12% of the dangerous ground there, and 33% of its warnings were right. All 56 bad choices were on slopes that were too steep, and in 4 of those windows there was no safe spot in reach. We thought the light was the reason: the Sun was about 45 degrees up in this photo, and the AI trained on 9 to 40 degrees. So we trained a second version with 4,500 extra high-Sun sites. It found more of the danger there (22%, and 42% of its warnings were right), but it chose a safe spot in 303 of 360 windows, no better than 304. We had decided beforehand to switch only if it beat 304, so the game keeps the first version. The 3 m map also misses small craters, so some warnings may be right but can't be checked. For now, the AI should not be trusted far from the light and ground it trained on.
+It found only 12% of the dangerous ground there, and 33% of its warnings were right. All 56 bad choices were on slopes that were too steep, and in 4 of those windows there was no safe spot in reach. We thought the light was the reason: the Sun was about 45 degrees up in this photo, and the AI trained on 9 to 40 degrees. So we trained a second version with 4,500 extra high-Sun sites. It found more of the danger there (22%, and 42% of its warnings were right), but it chose a safe spot in 303 of 360 windows, no better than 304. We had decided beforehand to switch only if it beat 304, so the game keeps the first version. The second one is in `train/model_high_sun.js`. The 3 m map also misses small craters, so some warnings may be right but can't be checked. For now, the AI should not be trusted far from the light and ground it trained on.
 
 ### What these numbers don't show
 - Shiv Shakti Point is an easy place to land: about 98% of it is safe, because ISRO chose well. It shows the AI can read real ground, not that it saves the lander there.
@@ -108,6 +108,7 @@ It found only 12% of the dangerous ground there, and 33% of its warnings were ri
 - The AI sees only the picture. The autopilot also knows its exact height, as a lander does from its altimeter.
 
 ## Limits
+- The descent angle you choose changes your score, and a bad one ends the flight, but braking always starts from 30 km and 1,680 m/s.
 - Braking is a simplified, shortened stage. The full flight simulation starts at the 150 m hover.
 - The flight is simulated. It has not been tested on real landing footage or hardware.
 - At Shiv Shakti Point, rocks too small for the 1 m photo are missing, so real ground is harsher than ours.
@@ -121,6 +122,7 @@ node train/make_data.js 100000 16000 data/train 8
 python train/strip.py                 # reads an 80 MB strip of NASA data
 python train/real_blocks.py data/nasa 160 && node train/make_real.js data/nasa data/real
 python train/train.py data 9000       # needs numpy and torch, uses a GPU if there is one
+node train/make_data.js 7100000 4500 data/high 7 high && python train/train.py data 6500 2700 web/model.js train/model_high_sun.js   # the second version we didn't use
 node train/fly.js 40 8                # flies the test landings
 node train/baselines.js 40            # the two simple rules, run after fly.js
 node train/one_look.js 40             # the AI's first look only
