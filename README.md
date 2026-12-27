@@ -19,6 +19,8 @@ Open `web/index.html` in a browser. Nothing to install.
 ![Rough braking](docs/braking.jpg)
 ![Touchdown, and the rover rolls out](docs/touchdown.jpg)
 
+- **Easy:** a green zone shows the thrust to hold, and the lander steers to the spot you choose.
+- **Hard:** no hints and no green zone. You tilt the lander to steer, stop its sideways drift yourself, and the engines answer a moment late, as real ones do.
 - **You against the AI:** you both get a score out of 100, on the same site.
 - **Your own photo:** test the AI on a real Moon picture (experimental).
 
@@ -44,6 +46,9 @@ Figures come from published accounts of the landing ([arXiv 2605.29412](https://
    It trained on 16,000 computer-made sites and 4,000 pieces of real ground cut from a NASA strip 23 km wide.
 3. **Pilot** (`web/pilot.js`): picks the reachable spot with the most safe ground around it, looks again all the way down, and switches only when the new spot is clearly better. It locks the target at 16 m.
 4. **Flight:** Moon gravity, engine limits and fuel. A landing fails if the ground tilts over 10 degrees, a bump is over 50 cm, or the lander touches down too fast.
+5. **Touchdown** (`web/physics.js`): the lander becomes a solid body on four sprung legs in Moon gravity (1.62 m/s²). Each foot pushes, grips and sinks into the soil, so the lander can settle, slide, or roll over on a slope. Dust and stones fly in arcs with no air to stop them. It shows what happens next, but it never changes the score. `node train/physics_test.js 6` drops it on hundreds of test spots.
+
+![A bad landing in the giant crater: the slope rolls the lander over](docs/crash.jpg)
 
 ## Results
 360 simulated landings on ground the AI never trained on, 40 in each area. The same sites were used for every column.
@@ -55,7 +60,7 @@ Figures come from published accounts of the landing ([arXiv 2605.29412](https://
 | Smoothest-looking spot in the picture | 192 of 360 (53%) |
 | A random spot in reach | 51% |
 
-The last two rows check whether the chosen spot is safe, without flying down to it. The smoothest spot is a trap: deep shadow looks smooth. Under a low Sun, that rule was right only 10 times out of 40.
+The last two rows check whether the chosen spot is safe, without flying down to it. They also look only once, from the hover, while the AI keeps looking on the way down. The smoothest spot is a trap: deep shadow looks smooth. Under a low Sun, that rule was right only 10 times out of 40.
 
 | Landing area | Our AI | Straight down | Smoothest spot |
 |---|---|---|---|
@@ -69,9 +74,9 @@ The last two rows check whether the chosen spot is safe, without flying down to 
 | Recent impact | 38 of 40 | 11 of 40 | 16 of 40 |
 | Low Sun | 38 of 40 | 23 of 40 | 10 of 40 |
 
-The AI matters most in the giant crater and the winding valley. All 19 of its failures were slopes over the 10 degree limit.
+The AI matters most in the giant crater and the winding valley. All 19 of its failures were slopes over the 10 degree limit. Every flight is listed in [train/test_flights.json](train/test_flights.json).
 
-**Reading the real ground.** At Shiv Shakti Point the AI finds 69% of the dangerous spots, and 87% of what it marks is right. Before we added real ground to its training, only 24% was right there (`node train/site_test.js 40 train/model_before_real_ground.js`).
+**Reading the real ground.** At Shiv Shakti Point the AI finds 69% of the dangerous spots, and 87% of what it marks is right. An earlier version, without real ground in its training, found 98% but only 24% of its marks were right (`node train/site_test.js 40 train/model_before_real_ground.js`). We chose fewer false alarms, because an AI that calls everything dangerous can't pick a spot.
 
 ### What these numbers don't show
 - Shiv Shakti Point is an easy place to land: about 98% of it is safe, because ISRO chose well. It shows the AI can read real ground, not that it saves the lander there.
@@ -94,7 +99,7 @@ python train/strip.py                 # reads an 80 MB strip of NASA data
 python train/real_blocks.py data/nasa 160 && node train/make_real.js data/nasa data/real
 python train/train.py data 9000       # needs numpy and torch, uses a GPU if there is one
 node train/fly.js 40 8                # flies the test landings
-node train/baselines.js 40            # the two simple rules
+node train/baselines.js 40            # the two simple rules, run after fly.js
 node train/site_test.js 40            # checks the AI at the real site
 python train/real_site.py data/nasa web/vikram.js   # rebuilds the real site
 ```
