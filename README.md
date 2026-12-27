@@ -37,18 +37,16 @@ Land where Chandrayaan-3 landed. You fly the same steps, on ground rebuilt from 
 - **Your own photo:** test the AI on a real Moon picture (experimental).
 
 ## What players told us
-Two friends played it on 27 December 2026. One wrote "Good game". The other played on a phone, liked the 3D, and gave us a list. We changed the game because of it:
+Three friends played it on 27 December 2026. One wrote "Good game" and one wrote "CRAZY work". The third played on a phone, liked the 3D, and gave us a list. We changed the game because of it:
 
 | What they said | What we changed |
 |---|---|
 | The 3D view needs more space on a phone, and the panels block it | On phones the flight display is now one line of numbers, and the panels are see-through or gone |
 | Some pop-ups get cut off | Every panel now fits a small screen, and scrolls if it has to |
-| It lags while choosing where to land | On a slow device the game draws fewer pixels by itself, so the picture gets less sharp but moves better. We haven't measured it on their phone yet |
+| It lags while choosing where to land | On slow phones and high-resolution screens the game draws fewer pixels by itself, so the picture gets less sharp but moves better. We haven't measured it on their phone yet |
 | Show possible landing points clearly | Easy mode marks three spots, A, B and C |
 
-A third friend got the link later and wrote back "CRAZY work", with no score yet.
-
-This is a very small test.
+This is a very small test, and we have no recorded scores from it.
 
 ## Why
 A Moon lander has seconds to find safe ground, and no pilot. In September 2019, India's Vikram lander crashed. Chandrayaan-3 landed in August 2023 with cameras to help it avoid hazards. Many new missions are headed for the south pole, where the Sun stays low and shadows hide the ground.
