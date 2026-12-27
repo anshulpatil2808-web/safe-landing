@@ -46,7 +46,9 @@ Two friends played it on 27 December 2026. One wrote "Good game". The other play
 | It lags while choosing where to land | On a slow device the game draws fewer pixels by itself, so the picture gets less sharp but moves better. We haven't measured it on their phone yet |
 | Show possible landing points clearly | Easy mode marks three spots, A, B and C |
 
-Two players is a very small test.
+A third friend got the link later and wrote back "CRAZY work", with no score yet.
+
+This is a very small test.
 
 ## Why
 A Moon lander has seconds to find safe ground, and no pilot. In September 2019, India's Vikram lander crashed. Chandrayaan-3 landed in August 2023 with cameras to help it avoid hazards. Many new missions are headed for the south pole, where the Sun stays low and shadows hide the ground.
