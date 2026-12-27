@@ -1,0 +1,6 @@
+// Why a neural network? Two simple rules on the same sites as fly.js: a random spot in reach, and the smoothest-looking spot in the picture. node baselines.js <sites per area> [part] [parts]
+const { makeSite, inspect, rng, M } = require('../web/moon.js'), { Flight, MISSIONS } = require('../web/pilot.js'), [N, a = 0, b = 1] = process.argv.slice(2).map(Number), out = {};
+MISSIONS.forEach((m, mi) => { const r = out[m.id] = { sites: 0, random: 0, smooth: 0 }; for (let k = a; k < N; k += b) { const s = makeSite(3000000 + k + mi * 100000, 384, m), f = new Flight(s, 'ai'), c = f.camera(), u = rng(k + 9), I = c.img; r.sites++;
+  for (let i = 0; i < 40; i++) { const q = u.u() * 6.2832, d = 50 * Math.sqrt(u.u()); r.random += inspect(s.h, f.x + d * Math.cos(q), f.y + d * Math.sin(q), 384).safe / 40; }
+  let best = [1e9]; for (let y = 8; y < M - 8; y++) for (let x = 8; x < M - 8; x++) { if (Math.hypot(c.x0 + x - f.x, c.y0 + y - f.y) > 50) continue; let p = 0, z = 0; for (let j = -7; j <= 7; j++) for (let i = -7; i <= 7; i++) { const v = I[(y + j) * M + x + i]; p += v; z += v * v; } const v = z / 225 - (p / 225) ** 2; if (v < best[0]) best = [v, c.x0 + x + 0.5, c.y0 + y + 0.5]; } r.smooth += inspect(s.h, best[1], best[2], 384).safe; } });
+console.log(JSON.stringify(out));
